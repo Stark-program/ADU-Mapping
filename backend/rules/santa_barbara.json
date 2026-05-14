@@ -1,0 +1,66 @@
+{
+  "jurisdiction": "santa_barbara",
+  "display_name": "Santa Barbara (City & County)",
+  "state": "CA",
+  "default_value_range": {
+    "min": 800000,
+    "max": 3000000
+  },
+  "rules": [
+    {
+      "id": "has_primary_dwelling",
+      "description": "Lot must have an existing primary dwelling",
+      "type": "building_footprint_count",
+      "operator": ">=",
+      "value": 1
+    },
+    {
+      "id": "zoning_allows_adu",
+      "description": "Zoning must permit residential ADU",
+      "type": "zoning_whitelist",
+      "allowed_codes": ["R-1", "R-2", "R-3", "RS", "RM", "E-1", "A-1", "DR"],
+      "notes": "Includes single-family, multi-family, estate, and ag-residential zones"
+    },
+    {
+      "id": "max_adu_size",
+      "description": "Detached ADU max 1,200 sqft per CA state law",
+      "type": "max_adu_sqft",
+      "absolute_max": 1200,
+      "pct_of_living_area": 0.5,
+      "formula": "min(absolute_max, living_area_sqft * pct_of_living_area)"
+    },
+    {
+      "id": "rear_side_setbacks",
+      "description": "4ft side and rear setbacks for detached ADU (CA state law)",
+      "type": "setbacks",
+      "values": {
+        "front": 10,
+        "back": 4,
+        "left": 4,
+        "right": 4
+      }
+    },
+    {
+      "id": "height_limit",
+      "description": "Max 16ft height for detached ADU",
+      "type": "height_limit",
+      "max_height_ft": 16
+    },
+    {
+      "id": "min_buildable_area",
+      "description": "Must have at least 200 sqft of buildable area after setbacks and obstacles",
+      "type": "min_buildable_sqft",
+      "value": 200
+    }
+  ],
+  "lead_scoring_weights": {
+    "value_sweet_spot": 0.25,
+    "equity_proxy": 0.20,
+    "buildable_area_quality": 0.20,
+    "lot_to_structure_ratio": 0.15,
+    "obstacle_cleanliness": 0.10,
+    "owner_occupied": 0.10
+  },
+  "value_sweet_spot_center": 1500000,
+  "value_sweet_spot_sigma": 750000
+}
