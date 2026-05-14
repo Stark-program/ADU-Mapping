@@ -16,6 +16,7 @@ Automated discovery of ADU-eligible properties for contractor outbound marketing
 
 - Docker & Docker Compose
 - Node.js 20+
+- pnpm (install once: `corepack enable` then `corepack prepare pnpm@10.6.4 --activate`, or use the version in `frontend/package.json` → `packageManager`)
 - Python 3.12+
 
 ### Environment Variables
@@ -51,8 +52,8 @@ Backend runs at http://localhost:8000. API docs at http://localhost:8000/docs.
 
 ```bash
 cd frontend
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 Frontend runs at http://localhost:3000.

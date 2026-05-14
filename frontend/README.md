@@ -2,17 +2,14 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+First, install dependencies, then run the development server:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
+
+This repo standardizes on [pnpm](https://pnpm.io/). Using `npm` or `yarn` in `frontend/` is blocked by the `preinstall` script.
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
